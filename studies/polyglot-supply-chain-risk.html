@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Python (13.31) vs TypeScript (2.36) vs Rust (1.71) vs Go (1.40) — OSS Supply-Chain Benchmark</title>
+  <meta name="description" content="Cross-language static supply-chain review benchmark across 3,620 open-source GitHub repositories from SlopCodeMonitor." />
+  <style>
+:root {
+  --bg: #07101A;
+  --panel: #0D1B2A;
+  --border: #1E344D;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --cyan: #06B6D4;
+  --emerald: #34D399;
+  --amber: #F59E0B;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+header h1 { margin: 0; font-size: 1.45rem; }
+header p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+.nav-links { display: flex; gap: 14px; font-size: 0.9rem; flex-wrap: wrap; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.card h2, .card h3 { margin-top: 0; }
+.pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(6,182,212,0.14);
+  color: var(--cyan);
+  margin-right: 6px;
+}
+.bar-row { margin: 12px 0; }
+.bar-lbl { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 4px; }
+.bar-track { background: #060D16; border: 1px solid var(--border); border-radius: 6px; height: 12px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; }
+pre { background: #060D16; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; }
+.btn {
+  display: inline-block;
+  background: var(--cyan);
+  color: #041019;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-top: 8px;
+}
+.btn:hover { opacity: 0.92; text-decoration: none; }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.83rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1><a href="../index.html" style="color:var(--text)">← Evan Mercer Research Notes</a></h1>
+        <p>Empirical Static Analysis &amp; Supply-Chain Governance</p>
+      </div>
+      <nav class="nav-links">
+        <a href="https://slopcodemonitor.ai/benchmark-supply-chain.html">121-Language Matrix ↗</a>
+        <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">Interactive Explorer ↗</a>
+      </nav>
+    </header>
+
+    <article class="card">
+      <span class="pill">BENCHMARK STUDY</span><span class="pill">3,620+ REPOSITORIES</span>
+      <h2>Python (13.31) vs TypeScript (2.36) vs Rust (1.71) vs Go (1.40): Supply-Chain Review Signals Across 3,620 GitHub Repos</h2>
+      <p>AI-assisted code generation is not inherently a software defect. The operational challenge for engineering leads and AppSec teams is keeping <strong>review throughput</strong>, <strong>cognitive ownership</strong>, and <strong>dependency verification</strong> aligned with diff velocity.</p>
+
+      <table>
+        <thead>
+          <tr><th>Language Cohort</th><th>Scanned Repos</th><th>Mean Supply-Chain Index (/100)</th><th>Canonical Benchmark</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Python</strong></td><td>1,259</td><td><strong>13.31</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-python.html">benchmark-language-python.html ↗</a></td></tr>
+          <tr><td><strong>TypeScript</strong></td><td>1,219</td><td><strong>2.36</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-typescript.html">benchmark-language-typescript.html ↗</a></td></tr>
+          <tr><td><strong>JavaScript</strong></td><td>530</td><td><strong>2.10</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-javascript-b27ad06d12.html">benchmark-language-javascript ↗</a></td></tr>
+          <tr><td><strong>Java</strong></td><td>304</td><td><strong>1.95</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-java-c1ba60ce13.html">benchmark-language-java ↗</a></td></tr>
+          <tr><td><strong>Rust</strong></td><td>483</td><td><strong>1.71</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-rust.html">benchmark-language-rust.html ↗</a></td></tr>
+          <tr><td><strong>Go</strong></td><td>659</td><td><strong>1.40</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-go-6cc8519b91.html">benchmark-language-go ↗</a></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Exemplar Infrastructure Baselines</h3>
+      <table>
+        <thead>
+          <tr><th>Repository</th><th>Pattern Signal Score</th><th>Band</th><th>Evidence Report</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ollama/ollama</code></td><td>0.6</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_ollama_ollama.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>kubernetes/kubernetes</code></td><td>1.6</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_kubernetes_kubernetes.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>golang/go</code></td><td>2.9</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_golang_go.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>torvalds/linux</code></td><td>3.2</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_torvalds_linux.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>astral-sh/ruff</code></td><td>4.7</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_astral_sh_ruff.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>fastapi/fastapi</code></td><td>7.4</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_fastapi_fastapi.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>vllm-project/vllm</code></td><td>16.5</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_vllm_project_vllm.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>langchain-ai/langchain</code></td><td>38.5</td><td>MEDIUM</td><td><a href="https://slopcodemonitor.ai/reports/detail_langchain_ai_langchain.html">Full AST Report ↗</a></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Automate in Pull Requests</h3>
+      <pre>uses: evan-mercer-dev/slopcodemonitor-action@v1</pre>
+      <p>See <a href="https://github.com/evan-mercer-dev/slopcodemonitor-action">evan-mercer-dev/slopcodemonitor-action</a> and the <a href="https://slopcodemonitor.ai/benchmark-lowest-signals.html">Lowest-Signal Cohort Shortlist</a>.</p>
+    </article>
+
+    <footer>
+      <a href="https://slopcodemonitor.ai/">SlopCodeMonitor Observatory</a> · <a href="https://huggingface.co/datasets/Evan-Mercer-Dev/slopcodemonitor-oss-benchmark">CC-BY-4.0 Dataset</a>
+    </footer>
+  </div>
+</body>
+</html>

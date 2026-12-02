@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gating GitHub Pull Requests for AST Review Friction and Phantom Python Imports (slopcodemonitor-action@v1)</title>
+  <meta name="description" content="Zero-dependency composite GitHub Action scanning PRs for deep nesting, silent exceptions, and undeclared imports against 7,352 OSS baselines." />
+  <style>
+:root {
+  --bg: #07101A;
+  --panel: #0D1B2A;
+  --border: #1E344D;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --cyan: #06B6D4;
+  --emerald: #34D399;
+  --amber: #F59E0B;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+header h1 { margin: 0; font-size: 1.45rem; }
+header p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+.nav-links { display: flex; gap: 14px; font-size: 0.9rem; flex-wrap: wrap; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.card h2, .card h3 { margin-top: 0; }
+.pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(6,182,212,0.14);
+  color: var(--cyan);
+  margin-right: 6px;
+}
+.bar-row { margin: 12px 0; }
+.bar-lbl { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 4px; }
+.bar-track { background: #060D16; border: 1px solid var(--border); border-radius: 6px; height: 12px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; }
+pre { background: #060D16; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; }
+.btn {
+  display: inline-block;
+  background: var(--cyan);
+  color: #041019;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-top: 8px;
+}
+.btn:hover { opacity: 0.92; text-decoration: none; }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.83rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1><a href="../index.html" style="color:var(--text)">← Evan Mercer Research Notes</a></h1>
+        <p>Deterministic CI / PR Gates &amp; Supply-Chain Governance</p>
+      </div>
+      <nav class="nav-links">
+        <a href="https://github.com/evan-mercer-dev/slopcodemonitor-action">GitHub Action (@v1) ↗</a>
+        <a href="https://slopcodemonitor.ai/">7,352-Repo Observatory ↗</a>
+      </nav>
+    </header>
+
+    <article class="card">
+      <span class="pill">CI / PR GATE</span><span class="pill">7,352 OSS BASELINES</span>
+      <h2>Gating GitHub Pull Requests for AST Review Friction and Phantom Python Imports (<code>slopcodemonitor-action@v1</code>)</h2>
+      <p>When pull-request volume scales faster than senior review bandwidth, three structural hazards routinely bypass green unit-test suites: undeclared/hallucinated top-level imports (<em>slopsquatting</em>), silent broad exception swallowing (<code>except Exception: pass</code>), and deeply nested monolithic functions.</p>
+      <p><strong><a href="https://github.com/evan-mercer-dev/slopcodemonitor-action">evan-mercer-dev/slopcodemonitor-action@v1</a></strong> executes deterministic Python <code>ast</code> and manifest checks on standard <code>ubuntu-latest</code> runners in under 2 seconds with zero external dependencies or SaaS tokens, writing empirical cohort comparisons directly to <code>$GITHUB_STEP_SUMMARY</code>.</p>
+
+      <h3>Drop-In Workflow (<code>.github/workflows/slopcodemonitor.yml</code>)</h3>
+      <pre>name: Code Review &amp; Supply-Chain Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  review-risk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SlopCodeMonitor AST &amp; Dependency Gate
+        uses: evan-mercer-dev/slopcodemonitor-action@v1
+        with:
+          path: "."
+          fail-on-score: "35"   # Use "101" for non-blocking PR summaries</pre>
+
+      <h3>Empirical Language Baselines (7,352 Scanned Repositories)</h3>
+      <table>
+        <thead>
+          <tr><th>Language Ecosystem</th><th>Scanned OSS Repos</th><th>Mean Cohort Baseline (/100)</th><th>Canonical Reference</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Python</strong></td><td>1,310</td><td><strong>13.34</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-python.html">Python Benchmark ↗</a></td></tr>
+          <tr><td><strong>TypeScript</strong></td><td>1,240</td><td><strong>2.34</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-typescript.html">TypeScript Benchmark ↗</a></td></tr>
+          <tr><td><strong>JavaScript</strong></td><td>555</td><td><strong>3.48</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-javascript-b27ad06d12.html">JavaScript Benchmark ↗</a></td></tr>
+          <tr><td><strong>Rust</strong></td><td>492</td><td><strong>1.70</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-rust.html">Rust Benchmark ↗</a></td></tr>
+          <tr><td><strong>Go</strong></td><td>671</td><td><strong>1.40</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-go-6cc8519b91.html">Go Benchmark ↗</a></td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        <a class="btn" href="https://github.com/evan-mercer-dev/slopcodemonitor-action">View GitHub Action Source (MIT) ↗</a>
+        <a class="btn" style="background:#1E344D;color:#E2E8F0;" href="https://dev.to/evanmercerdev_63/gating-github-pull-requests-for-ast-review-friction-and-phantom-python-imports-4k8l">Read Full Walkthrough on Dev.to ↗</a>
+      </p>
+    </article>
+
+    <footer>
+      <a href="https://slopcodemonitor.ai/">SlopCodeMonitor Observatory</a> · <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">Interactive Space Explorer</a> · <a href="https://huggingface.co/datasets/Evan-Mercer-Dev/slopcodemonitor-oss-benchmark">CC-BY-4.0 Dataset</a>
+    </footer>
+  </div>
+</body>
+</html>
