@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Benchmarking 231 Full-Stack &amp; Web Framework Repos — TypeScript Stacks (1.4) vs Python Backends (19.3)</title>
+  <meta name="description" content="Empirical AST and dependency review benchmark across 231 TypeScript/JS web frameworks, runtimes, ORMs, and Python backend stacks (mean 3.06) vs 7,121 general OSS projects (mean 7.11) from SlopCodeMonitor." />
+  <style>
+:root {
+  --bg: #07101A;
+  --panel: #0D1B2A;
+  --border: #1E344D;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --cyan: #06B6D4;
+  --emerald: #34D399;
+  --amber: #F59E0B;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+header h1 { margin: 0; font-size: 1.45rem; }
+header p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+.nav-links { display: flex; gap: 14px; font-size: 0.9rem; flex-wrap: wrap; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.card h2, .card h3 { margin-top: 0; }
+.pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(6,182,212,0.14);
+  color: var(--cyan);
+  margin-right: 6px;
+}
+.bar-row { margin: 12px 0; }
+.bar-lbl { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 4px; }
+.bar-track { background: #060D16; border: 1px solid var(--border); border-radius: 6px; height: 12px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; }
+pre { background: #060D16; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; }
+.btn {
+  display: inline-block;
+  background: var(--cyan);
+  color: #041019;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-top: 8px;
+}
+.btn:hover { opacity: 0.92; text-decoration: none; }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.83rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1><a href="../index.html" style="color:var(--text)">← Evan Mercer Research Notes</a></h1>
+        <p>Full-Stack &amp; Web Framework Benchmarks · Deterministic CI / PR Gates</p>
+      </div>
+      <nav class="nav-links">
+        <a href="https://github.com/evan-mercer-dev/slopcodemonitor-action">GitHub Action (@v1) ↗</a>
+        <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">7,352-Repo Explorer ↗</a>
+      </nav>
+    </header>
+
+    <article class="card">
+      <span class="pill">COHORT BENCHMARK</span><span class="pill">231 FULL-STACK &amp; WEB REPOS</span>
+      <h2>Benchmarking 231 Full-Stack &amp; Web Framework Repos: Why TypeScript Stacks Score 1.4 vs Python Backends at 19.3</h2>
+      <p>Isolating <strong>231 TypeScript/JS web frameworks, runtimes, ORMs, and Python backend frameworks</strong> inside the 7,352-repository <a href="https://slopcodemonitor.ai/">SlopCodeMonitor</a> dataset (~3.9B LOC) reveals a disciplined overall mean pattern-signal score of <code>3.06</code> (compared to <code>4.98</code> across DevSecOps, <code>7.11</code> across general OSS, and <code>13.97</code> across AI/Agent repositories), alongside a clear architectural gradient between strict TypeScript packages, typed Python ASGI services, and dynamic WSGI/ORM monoliths.</p>
+
+      <div class="bar-row">
+        <div class="bar-lbl"><span>Web Frameworks &amp; Full-Stack Cohort (231 repos)</span><strong>3.06</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:16%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>DevSecOps &amp; Cloud-Native Cohort (167 repos)</span><strong>4.98</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>General Open-Source Cohort (7,121 repos)</span><strong>7.11</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:36%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span>AI / Agent / LLM Cohort (287 repos)</span><strong>13.97</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+      </div>
+
+      <h3>Flagship Full-Stack, Web Framework &amp; ORM Baselines</h3>
+      <table>
+        <thead>
+          <tr><th>Repository</th><th>Ecosystem &amp; Role</th><th>Pattern-Signal Score</th><th>Band</th><th>Evidence Report</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>honojs/hono</code></td><td>TypeScript (Edge Web Router)</td><td>0.0</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_honojs_hono.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>nestjs/nest</code></td><td>TypeScript (Backend Framework)</td><td>0.2</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_nestjs_nest.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>sveltejs/svelte</code></td><td>TypeScript / JS (Compiler UI)</td><td>0.3</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_sveltejs_svelte.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>fastify/fastify</code></td><td>JS / TypeScript (HTTP Server)</td><td>0.5</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_fastify_fastify.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>vuejs/core</code></td><td>TypeScript (Reactive UI Core)</td><td>0.5</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_vuejs_core.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>directus/directus</code></td><td>TypeScript (Headless Data API)</td><td>0.8</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_directus_directus.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>drizzle-team/drizzle-orm</code></td><td>TypeScript (Type-Safe ORM)</td><td>0.9</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_drizzle_team_drizzle_orm.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>supabase/supabase</code></td><td>TypeScript / Postgres (BaaS)</td><td>1.2</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_supabase_supabase.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>microsoft/TypeScript</code></td><td>TypeScript (Compiler &amp; AST)</td><td>1.4</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_microsoft_TypeScript.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>vitejs/vite</code></td><td>TypeScript (Build Tooling)</td><td>1.6</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_vitejs_vite.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>trpc/trpc</code></td><td>TypeScript (End-to-End RPC)</td><td>1.7</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_trpc_trpc.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>denoland/deno</code></td><td>Rust / TypeScript (Runtime)</td><td>1.8</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_denoland_deno.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>prisma/prisma</code></td><td>TypeScript / Rust (ORM)</td><td>2.0</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_prisma_prisma.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>vercel/next.js</code></td><td>TypeScript / Rust (Full-Stack)</td><td>2.5</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_vercel_next_js.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>fastapi/fastapi</code></td><td>Python (Typed ASGI API)</td><td>7.4</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_fastapi_fastapi.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>sqlalchemy/sqlalchemy</code></td><td>Python (SQL Toolkit &amp; ORM)</td><td>17.0</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_sqlalchemy_sqlalchemy.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>pallets/flask</code></td><td>Python (WSGI Microframework)</td><td>19.3</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_pallets_flask.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>django/django</code></td><td>Python (Full-Stack Web)</td><td>22.5</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_django_django.html">Full AST Report ↗</a></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Calibrating Full-Stack Pull Request Gates</h3>
+      <pre>- name: SlopCodeMonitor AST &amp; Dependency Gate
+  uses: evan-mercer-dev/slopcodemonitor-action@v1
+  with:
+    path: "."
+    fail-on-score: "15"   # "10" TypeScript/Node · "20" FastAPI · "28" Django/Flask</pre>
+
+      <p>
+        <a class="btn" href="https://github.com/evan-mercer-dev/slopcodemonitor-action">View GitHub Action Source (MIT) ↗</a>
+        <a class="btn" style="background:#1E344D;color:#E2E8F0;" href="https://dev.to/evanmercerdev_63/benchmarking-231-full-stack-web-framework-repos-why-typescript-stacks-score-14-vs-python-4kd">Read Full Study on Dev.to ↗</a>
+      </p>
+    </article>
+
+    <footer>
+      <a href="https://slopcodemonitor.ai/">SlopCodeMonitor Observatory</a> · <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">Interactive Space Explorer</a> · <a href="https://huggingface.co/datasets/Evan-Mercer-Dev/slopcodemonitor-oss-benchmark">CC-BY-4.0 Dataset</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evan Mercer — Static Analysis, AST Tooling & OSS Supply-Chain Benchmarks</title>
+  <meta name="description" content="Empirical engineering benchmarks across 7,352 open-source repositories (3.9B LOC), deterministic AST CI gates, and supply-chain verification tools." />
+  <style>
+:root {
+  --bg: #07101A;
+  --panel: #0D1B2A;
+  --border: #1E344D;
+  --text: #E2E8F0;
+  --muted: #94A3B8;
+  --cyan: #06B6D4;
+  --emerald: #34D399;
+  --amber: #F59E0B;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+header h1 { margin: 0; font-size: 1.45rem; }
+header p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+.nav-links { display: flex; gap: 14px; font-size: 0.9rem; flex-wrap: wrap; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.card h2, .card h3 { margin-top: 0; }
+.pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(6,182,212,0.14);
+  color: var(--cyan);
+  margin-right: 6px;
+}
+.bar-row { margin: 12px 0; }
+.bar-lbl { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 4px; }
+.bar-track { background: #060D16; border: 1px solid var(--border); border-radius: 6px; height: 12px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; }
+pre { background: #060D16; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; }
+.btn {
+  display: inline-block;
+  background: var(--cyan);
+  color: #041019;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-top: 8px;
+}
+.btn:hover { opacity: 0.92; text-decoration: none; }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.83rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Evan Mercer</h1>
+        <p>Staff Software &amp; AppSec Engineer · Deterministic AST Heuristics &amp; Open-Source Supply-Chain Governance</p>
+      </div>
+      <nav class="nav-links">
+        <a href="https://slopcodemonitor.ai/">SlopCodeMonitor Observatory ↗</a>
+        <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">7,352-Repo Explorer ↗</a>
+        <a href="https://github.com/evan-mercer-dev/slopcodemonitor-action">GitHub Action (@v1) ↗</a>
+        <a href="https://github.com/evan-mercer-dev">GitHub Profile ↗</a>
+      </nav>
+    </header>
+
+    <div class="card">
+      <span class="pill">LIVE OBSERVATORY</span><span class="pill">7,352 REPOS · 3.9B LOC</span>
+      <h2>AI Slop Code Risk Monitor — Empirical Open-Source Governance Benchmark</h2>
+      <p>Deterministic static-analysis observatory tracking <strong>cognitive ownership</strong> (mean <code>13.87/100</code>), <strong>supply-chain dependency review prompts</strong> (mean <code>4.74/100</code>), <strong>over-engineering ratio</strong> (mean <code>12.50/100</code>), and <strong>PR review velocity impact</strong> (mean <code>22.21/100</code>) across 121 programming languages.</p>
+      <a class="btn" href="https://slopcodemonitor.ai/">Explore Live Dashboard ↗</a>
+      <a class="btn" style="background:#1E344D;color:#E2E8F0;" href="https://dev.to/evanmercerdev_63/expanding-to-7352-github-repos-39b-loc-multi-vector-ast-signals-across-autonomous-research-1fmb">Read Nov 2026 Expansion Analysis (+217 Repos) ↗</a>
+      <a class="btn" style="background:#1E344D;color:#E2E8F0;" href="https://github.com/evan-mercer-dev/slopcodemonitor.ai/blob/main/TOP_200_REPOSITORIES.md">Top 200 Monitored Repos ↗</a>
+    </div>
+
+    <div class="card">
+      <span class="pill">COHORT BENCHMARK</span><span class="pill">231 FULL-STACK &amp; WEB REPOS</span>
+      <h3><a href="./studies/web-fullstack-cohort.html">Benchmarking 231 Full-Stack &amp; Web Framework Repos: Why TypeScript Stacks Score 1.4 vs Python Backends at 19.3</a></h3>
+      <p>Empirical static-analysis comparison across <strong>231 TypeScript/JS web frameworks, runtimes, ORMs, and Python backend stacks</strong> (mean pattern-signal score <code>3.06</code> vs <code>7.11</code> general OSS and <code>13.97</code> AI/Agent cohorts), contrasting compiler-checked TypeScript stacks against dynamic Python WSGI/ORM monoliths with calibrated CI gates for <code>slopcodemonitor-action@v1</code>.</p>
+      <p>
+        <a href="./studies/web-fullstack-cohort.html">Read full 231-repo Full-Stack cohort study &amp; exemplar baselines →</a> ·
+        <a href="https://dev.to/evanmercerdev_63/benchmarking-231-full-stack-web-framework-repos-why-typescript-stacks-score-14-vs-python-4kd">Read on Dev.to ↗</a>
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="pill">COHORT BENCHMARK</span><span class="pill">167 DEVSECOPS &amp; CLOUD-NATIVE REPOS</span>
+      <h3><a href="./studies/devsecops-cloud-native-cohort.html">Benchmarking 167 DevSecOps &amp; Cloud-Native Repos: Why Go Scanners Score 1.1 vs Python IaC at 23.2</a></h3>
+      <p>Empirical static-analysis comparison across <strong>167 DevSecOps, AppSec scanner, and Cloud-Native repositories</strong> (mean pattern-signal score <code>4.98</code> vs <code>7.03</code> general OSS and <code>13.97</code> AI/Agent cohorts), contrasting compiled Go security engines against multi-provider Python IaC suites with calibrated CI gates for <code>slopcodemonitor-action@v1</code>.</p>
+      <p>
+        <a href="./studies/devsecops-cloud-native-cohort.html">Read full 167-repo DevSecOps cohort study &amp; exemplar baselines →</a> ·
+        <a href="https://dev.to/evanmercerdev_63/benchmarking-167-devsecops-cloud-native-repos-why-go-scanners-score-11-vs-python-iac-at-232-52h6">Read on Dev.to ↗</a>
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="pill">COHORT BENCHMARK</span><span class="pill">287 AI &amp; AGENT REPOS</span>
+      <h3><a href="./studies/ai-agent-cohort-pr-gates.html">Benchmarking 287 Open-Source AI &amp; Agent Repos: Calibrating PR Gates with slopcodemonitor-action</a></h3>
+      <p>Empirical static-analysis comparison isolating <strong>287 AI, LLM, RAG, and Agent repositories</strong> (mean pattern-signal score <code>13.97</code>) against <strong>7,065 general open-source projects</strong> (mean <code>6.70</code>), with practical CI threshold tiers (<code>15</code> / <code>25</code> / <code>35</code> / <code>101</code>) for <code>slopcodemonitor-action@v1</code>.</p>
+      <p>
+        <a href="./studies/ai-agent-cohort-pr-gates.html">Read full 287-repo AI cohort study &amp; exemplar baselines →</a> ·
+        <a href="https://dev.to/evanmercerdev_63/benchmarking-287-open-source-ai-agent-repos-calibrating-pr-gates-with-slopcodemonitor-action-2c5d">Read on Dev.to ↗</a>
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="pill">GITHUB ACTION TUTORIAL</span><span class="pill">CI / PR GATE</span>
+      <h3><a href="./studies/github-pr-ast-gate-action.html">Gating GitHub Pull Requests for AST Review Friction and Phantom Python Imports (slopcodemonitor-action@v1)</a></h3>
+      <p>Zero-dependency composite GitHub Action scanning Python and TypeScript pull requests in under 2 seconds for undeclared imports (<em>slopsquatting</em>), silent exception swallowing, and deep control-flow nesting, calibrated against 7,352 open-source repository baselines.</p>
+      <pre>uses: evan-mercer-dev/slopcodemonitor-action@v1</pre>
+      <p>
+        <a href="./studies/github-pr-ast-gate-action.html">Read full CI configuration &amp; cohort baselines →</a> ·
+        <a href="https://dev.to/evanmercerdev_63/gating-github-pull-requests-for-ast-review-friction-and-phantom-python-imports-4k8l">Read on Dev.to ↗</a>
+      </p>
+    </div>
+
+    <div class="card">
+      <span class="pill">EMPIRICAL RESEARCH</span><span class="pill">POLYGLOT SUPPLY CHAIN</span>
+      <h3><a href="./studies/polyglot-supply-chain-risk.html">Python (13.31) vs TypeScript (2.36) vs Rust (1.71) vs Go (1.40): Supply-Chain Review Signals Across 3,620 GitHub Repositories</a></h3>
+      <p>Why Python repositories exhibit ~8x higher static dependency-review prompt density than compiled module-graph ecosystems, with direct cohort breakdowns and CI remediation patterns.</p>
+      <div class="bar-row">
+        <div class="bar-lbl"><span><a href="https://slopcodemonitor.ai/benchmark-language-python.html">Python (1,259 repos)</a></span><strong>13.31 / 100</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:66%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span><a href="https://slopcodemonitor.ai/benchmark-language-typescript.html">TypeScript (1,219 repos)</a></span><strong>2.36 / 100</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span><a href="https://slopcodemonitor.ai/benchmark-language-rust.html">Rust (483 repos)</a></span><strong>1.71 / 100</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:9%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl"><span><a href="https://slopcodemonitor.ai/benchmark-language-go-6cc8519b91.html">Go (659 repos)</a></span><strong>1.40 / 100</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:7%"></div></div>
+      </div>
+      <p><a href="./studies/polyglot-supply-chain-risk.html">Read full technical breakdown &amp; exemplar baselines →</a></p>
+    </div>
+
+    <div class="card">
+      <span class="pill">OPEN-SOURCE CI TOOLING</span>
+      <h3>Open-Source Static Analysis &amp; Supply-Chain Tools</h3>
+      <ul>
+        <li><strong><a href="https://github.com/evan-mercer-dev/slopcodemonitor-action">slopcodemonitor-action (@v1)</a></strong> — Zero-dependency GitHub Action scanning PRs for AST review friction and undeclared imports, benchmarked against the 7,352-repo SlopCodeMonitor dataset.</li>
+        <li><strong><a href="https://github.com/evan-mercer-dev/importgate">importgate</a></strong> — Pure-stdlib Python AST vs <code>pyproject.toml</code> / <code>requirements.txt</code> dependency gate against phantom transitive imports and slopsquatting.</li>
+        <li><strong><a href="https://github.com/evan-mercer-dev/ast-review-signals">ast-review-signals</a></strong> — Minimal structural PR complexity &amp; silent exception detector.</li>
+        <li><strong><a href="https://huggingface.co/datasets/Evan-Mercer-Dev/slopcodemonitor-oss-benchmark">Hugging Face Dataset (CC-BY-4.0)</a></strong> — Full CSV exports for all 7,352 scanned repositories and 121 language benchmarks.</li>
+      </ul>
+    </div>
+
+    <footer>
+      Published by Evan Mercer · Data &amp; full methodology at <a href="https://slopcodemonitor.ai/#risk-payload-methodology">slopcodemonitor.ai</a> · All heuristic indices are engineering review prompts, not proof of AI authorship or confirmed vulnerabilities.
+    </footer>
+  </div>
+</body>
+</html>
