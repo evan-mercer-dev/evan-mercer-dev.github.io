@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why an Anti-Slop Code Observatory Should Not Look Like a Neon AI Dashboard (7,420-Repo Survey)</title>
+  <meta name="description" content="Moving SlopCodeMonitor (7,420 OSS repos, 3.9B LOC) from dark-mode neon cards to a paper-white, Tufte-inspired scientific editorial specification with 95% CIs and non-parametric IQR reporting." />
+  <style>
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-soft: #f6f7fa;
+  --border: #d9dce6;
+  --border-hi: #000443;
+  --text: #000443;
+  --muted: #505773;
+  --link: #334caf;
+  --band-low: #dcecff;
+  --band-med: #96c5ef;
+  --band-high: #397fb8;
+  --band-crit: #164c80;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--link); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 44px 24px 72px; }
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+header h1 a { text-decoration: none; color: var(--text); }
+header p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+.nav-links { display: flex; gap: 18px; font-size: 0.86rem; flex-wrap: wrap; }
+.nav-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+.nav-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 28px;
+  margin-bottom: 22px;
+}
+.card h2 {
+  margin: 10px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  color: var(--text);
+}
+.card h3 {
+  margin: 10px 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--text);
+}
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { color: var(--link); text-decoration: underline; }
+.pill {
+  display: inline-block;
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 3px 8px;
+  border-radius: 0;
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  margin-right: 6px;
+}
+.bar-row { margin: 14px 0; }
+.bar-lbl { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; }
+.bar-track { background: var(--panel-soft); border: 1px solid var(--border); border-radius: 0; height: 12px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--band-high); }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.89rem; border: 1px solid var(--border); }
+th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+th { background: var(--panel-soft); color: var(--muted); font-weight: 600; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+code { background: var(--panel-soft); padding: 1px 5px; border: 1px solid var(--border); }
+pre { background: var(--panel-soft); border: 1px solid var(--border); border-radius: 0; padding: 14px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+.btn {
+  display: inline-block;
+  background: var(--border-hi);
+  color: #ffffff;
+  border: 1px solid var(--border-hi);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 9px 16px;
+  border-radius: 0;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-top: 8px;
+  transition: all 0.15s;
+}
+.btn:hover { background: #ffffff; color: var(--border-hi); text-decoration: none; }
+.btn-secondary {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--border-hi); color: var(--border-hi); }
+footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1><a href="../index.html">← Evan Mercer Research Notes</a></h1>
+        <p>Methodology, Visual Epistemology &amp; Open-Source Code-Signal Survey</p>
+      </div>
+      <nav class="nav-links">
+        <a href="https://slopcodemonitor.ai/">7,420-Repo Observatory ↗</a>
+        <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">Interactive Explorer ↗</a>
+      </nav>
+    </header>
+
+    <article class="card">
+      <span class="pill">METHODOLOGY &amp; DESIGN</span><span class="pill">N = 7,420 REPOS · 3.9B LOC</span>
+      <h2>Why an Anti-Slop Code Observatory Should Not Look Like a Neon AI Dashboard</h2>
+      <p style="font-size:0.87rem;color:var(--muted);background:var(--panel-soft);border-left:3px solid var(--border-hi);padding:10px 14px;margin:14px 0;"><strong>Project Authorship &amp; Maintainer Note:</strong> <a href="https://slopcodemonitor.ai/">SlopCodeMonitor</a> was conceived, authored, and created by <a href="https://marcoramilli.com/"><strong>Marco Ramilli</strong></a> (<a href="https://github.com/marcoramilli">@marcoramilli</a>). Open benchmark datasets, empirical cohort studies, and CI tooling are maintained by <strong>Evan Mercer</strong> (<a href="https://github.com/evan-mercer-dev">@evan-mercer-dev</a>).</p>
+      <p>Writing code with AI is not a software defect; shipping unreviewed code that nobody fully understands is what accumulates <strong>cognitive debt</strong>. Presenting an empirical code-review survey inside dark glowing neon cards and traffic-light red alerts creates alert fatigue and invites readers to confuse heuristic pattern density with binary authorship verdicts.</p>
+      <p>With the December 2026 release (<code>2026-12-12 06:36 UTC</code>, <strong>7,420 scanned public repositories</strong>), <a href="https://slopcodemonitor.ai/">slopcodemonitor.ai</a>, the <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">Hugging Face Explorer</a>, and these research notes share a unified scientific paper specification: pure white background (<code>#ffffff</code>), Oxford Navy ink (<code>#000443</code>), <code>Georgia</code> serif display hierarchy, zero border-radius hairline rules (<code>#d9dce6</code>), expandable data tables under every chart, and a sequential blue ramp (<code>#dcecff</code> to <code>#164c80</code>).</p>
+
+      <h3>Observed Distribution Summary (<code>n = 7,420</code>)</h3>
+      <table>
+        <thead>
+          <tr><th>Statistic / Review Vector</th><th>Observed Value</th><th>Interpretation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sample Size (<code>n</code>)</strong></td><td><code>7,420</code> repos (<code>3.9B</code> LOC)</td><td>Public GitHub repositories with positive line/file coverage</td></tr>
+          <tr><td><strong>Legacy Signal Mean (95% CI)</strong></td><td><code>6.98</code> (<code>[6.64, 7.37]</code>)</td><td>Right-skewed by high-churn monolithic &amp; agentic harnesses</td></tr>
+          <tr><td><strong>Median &amp; Interquartile Range</strong></td><td><code>2.40</code> (<code>IQR 0.90–7.30</code>)</td><td>Over half of OSS repositories sit inside the <code>0–5</code> Low Signal band</td></tr>
+          <tr><td><strong>Spearman Rank (<code>stars, signal</code>)</strong></td><td><code>0.67</code></td><td>Larger starred projects span broader code surface and pattern counts</td></tr>
+          <tr><td><strong>Cognitive Ownership Vector</strong></td><td><code>13.86 / 100</code></td><td>Nesting depth, oversized functions, and review comprehension load</td></tr>
+          <tr><td><strong>Dependency &amp; Supply-Chain Vector</strong></td><td><code>4.76 / 100</code></td><td>Import hygiene and manifest verification prompts</td></tr>
+          <tr><td><strong>PR Review Effort Vector</strong></td><td><code>22.21 / 100</code></td><td>Estimated diff verification friction per 1,000 lines</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        <a class="btn" href="https://slopcodemonitor.ai/">Inspect Live 7,420-Repo Survey ↗</a>
+        <a class="btn btn-secondary" href="https://dev.to/evanmercerdev_63/why-an-anti-slop-code-observatory-should-not-look-like-a-neon-ai-dashboard-7420-repo-survey-241h">Read Full Essay on Dev.to ↗</a>
+      </p>
+    </article>
+
+    <footer><strong>Project Authorship:</strong> <a href="https://slopcodemonitor.ai/">SlopCodeMonitor</a> was created &amp; authored by <a href="https://marcoramilli.com/"><strong>Marco Ramilli</strong></a> (<a href="https://github.com/marcoramilli">@marcoramilli</a>) · Maintained by <strong>Evan Mercer</strong> · <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">Interactive Space Explorer</a> · <a href="https://huggingface.co/datasets/Evan-Mercer-Dev/slopcodemonitor-oss-benchmark">CC-BY-4.0 Dataset</a></footer>
+  </div>
+</body>
+</html>
