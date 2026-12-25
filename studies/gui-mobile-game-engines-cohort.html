@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Benchmarking 87 GUI, Mobile &amp; Game Engine Repos: Godot (1.7) &amp; Tauri (3.7) vs Python UIs (21.1-23.4) - Evan Mercer</title>
+  <meta name="description" content="Empirical static-analysis benchmark across 87 cross-platform GUI, mobile, TUI, and game engine repositories from SlopCodeMonitor (7,453 repos)." />
+  <style>
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-soft: #f6f7fa;
+  --border: #d9dce6;
+  --border-hi: #000443;
+  --text: #000443;
+  --muted: #505773;
+  --link: #334caf;
+  --band-low: #dcecff;
+  --band-med: #96c5ef;
+  --band-high: #397fb8;
+  --band-crit: #164c80;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--link); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 44px 24px 72px; }
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+header h1 a { text-decoration: none; color: var(--text); }
+header p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+.nav-links { display: flex; gap: 18px; font-size: 0.86rem; flex-wrap: wrap; }
+.nav-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+.nav-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 28px;
+  margin-bottom: 22px;
+}
+.card h2 {
+  margin: 10px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  color: var(--text);
+}
+.card h3 {
+  margin: 10px 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--text);
+}
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { color: var(--link); text-decoration: underline; }
+.pill {
+  display: inline-block;
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 3px 8px;
+  border-radius: 0;
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  margin-right: 6px;
+}
+.bar-row { margin: 14px 0; }
+.bar-lbl { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; }
+.bar-track { background: var(--panel-soft); border: 1px solid var(--border); border-radius: 0; height: 12px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--band-high); }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.89rem; border: 1px solid var(--border); }
+th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+th { background: var(--panel-soft); color: var(--muted); font-weight: 600; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+code { background: var(--panel-soft); padding: 1px 5px; border: 1px solid var(--border); }
+pre { background: var(--panel-soft); border: 1px solid var(--border); border-radius: 0; padding: 14px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+.btn {
+  display: inline-block;
+  background: var(--border-hi);
+  color: #ffffff;
+  border: 1px solid var(--border-hi);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 9px 16px;
+  border-radius: 0;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-top: 8px;
+  transition: all 0.15s;
+}
+.btn:hover { background: #ffffff; color: var(--border-hi); text-decoration: none; }
+.btn-secondary {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--border-hi); color: var(--border-hi); }
+footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1><a href="../index.html">← Evan Mercer</a></h1>
+        <p>Empirical Cohort Studies · Deterministic CI / PR Gates</p>
+      </div>
+      <nav class="nav-links">
+        <a href="https://github.com/evan-mercer-dev/slopcodemonitor-action">GitHub Action (@v1) ↗</a>
+        <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">7,453-Repo Explorer ↗</a>
+      </nav>
+    </header>
+
+    <article class="card">
+      <span class="pill">COHORT BENCHMARK</span><span class="pill">DEC 21, 2026 · 87 GUI, MOBILE &amp; GAME ENGINE REPOS</span>
+      <h2>Benchmarking 87 GUI, Mobile &amp; Game Engine Repos: Godot (1.7) &amp; Tauri (3.7) vs Python UIs (21.1-23.4)</h2>
+      <p style="font-size:0.87rem;color:var(--muted);background:var(--panel-soft);border-left:3px solid var(--border-hi);padding:10px 14px;margin:14px 0;"><strong>Project Authorship &amp; Maintainer Note:</strong> <a href="https://slopcodemonitor.ai/">SlopCodeMonitor</a> was conceived, authored, and created by <a href="https://marcoramilli.com/"><strong>Marco Ramilli</strong></a> (<a href="https://github.com/marcoramilli">@marcoramilli</a>). Open benchmark datasets, empirical cohort studies, and CI tooling are maintained by <strong>Evan Mercer</strong> (<a href="https://github.com/evan-mercer-dev">@evan-mercer-dev</a>).</p>
+      <p>Evaluated across <strong>7,453 public GitHub repositories</strong> (~3.9B LOC across 121 languages) in <a href="https://slopcodemonitor.ai/">SlopCodeMonitor</a>, our <strong>87-repository Cross-Platform GUI, Mobile, Desktop Shell, Terminal UI &amp; Game Engine cohort</strong> achieves a mean pattern-signal score of <strong><code>5.42</code></strong> (median <strong><code>2.60</code></strong>, or <strong><code>4.52</code></strong> excluding the 4-platform native-control handler matrix <code>dotnet/maui</code> at <code>82.8</code>), outperforming both the general open-source baseline (<code>7.00</code>) and the AI/Agent cohort (<code>13.97</code>).</p>
+
+      <h3>30 Flagship UI, Mobile, Desktop &amp; Game Engine Runtimes</h3>
+      <table>
+        <thead>
+          <tr><th>Repository</th><th>Stack &amp; UI Architecture</th><th>Pattern Signal</th><th>Band</th><th>Evidence Report</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>wailsapp/wails</code></td><td>Go / WebView (Desktop App Shell)</td><td>0.4</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_wailsapp_wails.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>JetBrains/compose-multiplatform</code></td><td>Kotlin (Declarative Multiplatform UI)</td><td>0.8</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_JetBrains_compose_multiplatform.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>mrdoob/three.js</code></td><td>JavaScript (WebGL / WebGPU 3D Engine)</td><td>1.1</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_mrdoob_three_js.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>godotengine/godot</code></td><td>C++ (2D/3D Open-Source Game Engine)</td><td>1.7</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_godotengine_godot.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>qt/qtbase</code></td><td>C++ (Native Cross-Platform Widget Core)</td><td>1.8</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_qt_qtbase.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>expo/expo</code></td><td>TypeScript (Universal React Native Platform)</td><td>2.0</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_expo_expo.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>fyne-io/fyne</code></td><td>Go (Cross-Platform Native GUI Toolkit)</td><td>2.1</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_fyne_io_fyne.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>libsdl-org/SDL</code></td><td>C (Simple DirectMedia Layer Runtime)</td><td>2.3</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_libsdl_org_SDL.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>electron/electron</code></td><td>C++ / JS (Chromium Desktop App Runtime)</td><td>2.7</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_electron_electron.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>slint-ui/slint</code></td><td>Rust (Declarative Native &amp; Embedded GUI)</td><td>2.9</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_slint_ui_slint.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>raysan5/raylib</code></td><td>C (Zero-Dependency Game Programming Lib)</td><td>3.2</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_raysan5_raylib.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>charmbracelet/bubbletea</code></td><td>Go (Elm-Architecture Terminal UI)</td><td>3.4</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_charmbracelet_bubbletea.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>AvaloniaUI/Avalonia</code></td><td>C# (Cross-Platform .NET UI Framework)</td><td>3.4</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_AvaloniaUI_Avalonia.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>tauri-apps/tauri</code></td><td>Rust (Lightweight OS WebView Desktop Shell)</td><td>3.7</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_tauri_apps_tauri.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>iced-rs/iced</code></td><td>Rust (Elm-Inspired Cross-Platform GUI)</td><td>3.7</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_iced_rs_iced.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>facebook/react-native</code></td><td>TypeScript / C++ (Native Mobile Runtime)</td><td>3.8</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_facebook_react_native.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>lvgl/lvgl</code></td><td>C (Embedded Microcontroller Graphics Lib)</td><td>3.9</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_lvgl_lvgl.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>ocornut/imgui</code></td><td>C++ (Bloat-Free Immediate-Mode GUI)</td><td>4.4</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_ocornut_imgui.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>DioxusLabs/dioxus</code></td><td>Rust (Fullstack Cross-Platform App UI)</td><td>4.5</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_DioxusLabs_dioxus.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>flutter/flutter</code></td><td>Dart (Skia / Impeller Multiplatform SDK)</td><td>4.6</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_flutter_flutter.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>gfx-rs/wgpu</code></td><td>Rust (Safe Cross-Platform WebGPU Stack)</td><td>5.4</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_gfx_rs_wgpu.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>emilk/egui</code></td><td>Rust (Portable Immediate-Mode GUI)</td><td>5.5</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_emilk_egui.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>bevyengine/bevy</code></td><td>Rust (Data-Driven ECS Game Engine)</td><td>6.6</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_bevyengine_bevy.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>flet-dev/flet</code></td><td>Python / Flutter (Multi-Platform Python UI)</td><td>13.0</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_flet_dev_flet.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>ratatui/ratatui</code></td><td>Rust (Terminal User Interface Library)</td><td>16.0</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_ratatui_ratatui.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>Textualize/textual</code></td><td>Python (Async Terminal &amp; Web App UI)</td><td>21.1</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_Textualize_textual.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>beeware/toga</code></td><td>Python (OS-Native Widget Toolkit)</td><td>22.8</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_beeware_toga.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>kivy/kivy</code></td><td>Python / Cython (NUI Multi-Touch Framework)</td><td>23.4</td><td>LOW</td><td><a href="https://slopcodemonitor.ai/reports/detail_kivy_kivy.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>unoplatform/uno</code></td><td>C# (Multi-Target WinUI Bridge)</td><td>33.6</td><td>MEDIUM</td><td><a href="https://slopcodemonitor.ai/reports/detail_unoplatform_uno.html">Full AST Report ↗</a></td></tr>
+          <tr><td><code>dotnet/maui</code></td><td>C# (.NET Multi-Platform App UI)</td><td>82.8</td><td>CRITICAL</td><td><a href="https://slopcodemonitor.ai/reports/detail_dotnet_maui.html">Full AST Report ↗</a></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Calibrating Pull-Request Gates with slopcodemonitor-action@v1</h3>
+      <pre>- name: SlopCodeMonitor AST &amp; Dependency Gate
+  uses: evan-mercer-dev/slopcodemonitor-action@v1
+  with:
+    path: "."
+    fail-on-score: "10"   # "8" Tauri/React Native/TS apps · "20" Python Textual/Flet apps · "101" summary-only</pre>
+
+      <p>
+        <a class="btn" href="https://github.com/evan-mercer-dev/slopcodemonitor-action">View GitHub Action Source (MIT) ↗</a>
+        <a class="btn btn-secondary" href="https://dev.to/evanmercerdev_63/benchmarking-87-gui-mobile-game-engine-repos-godot-17-tauri-37-vs-python-uis-211-234-4h19">Read Full Study on Dev.to ↗</a>
+      </p>
+    </article>
+
+    <footer><strong>Project Authorship:</strong> <a href="https://slopcodemonitor.ai/">SlopCodeMonitor</a> was created &amp; authored by <a href="https://marcoramilli.com/"><strong>Marco Ramilli</strong></a> (<a href="https://github.com/marcoramilli">@marcoramilli</a>) · Maintained by <strong>Evan Mercer</strong> · <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">Interactive Space Explorer</a> · <a href="https://huggingface.co/datasets/Evan-Mercer-Dev/slopcodemonitor-oss-benchmark">CC-BY-4.0 Dataset</a></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gating GitHub Pull Requests for AST Review Friction and Phantom Python Imports (slopcodemonitor-action@v1)</title>
+  <meta name="description" content="Zero-dependency composite GitHub Action scanning PRs for deep nesting, silent exceptions, and undeclared imports against 7,352 OSS baselines." />
+  <style>
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-soft: #f6f7fa;
+  --border: #d9dce6;
+  --border-hi: #000443;
+  --text: #000443;
+  --muted: #505773;
+  --link: #334caf;
+  --band-low: #dcecff;
+  --band-med: #96c5ef;
+  --band-high: #397fb8;
+  --band-crit: #164c80;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--link); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 44px 24px 72px; }
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+header h1 a { text-decoration: none; color: var(--text); }
+header p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+.nav-links { display: flex; gap: 18px; font-size: 0.86rem; flex-wrap: wrap; }
+.nav-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+.nav-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 28px;
+  margin-bottom: 22px;
+}
+.card h2 {
+  margin: 10px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  color: var(--text);
+}
+.card h3 {
+  margin: 10px 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  color: var(--text);
+}
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { color: var(--link); text-decoration: underline; }
+.pill {
+  display: inline-block;
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 3px 8px;
+  border-radius: 0;
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  margin-right: 6px;
+}
+.bar-row { margin: 14px 0; }
+.bar-lbl { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; }
+.bar-track { background: var(--panel-soft); border: 1px solid var(--border); border-radius: 0; height: 12px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--band-high); }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.89rem; border: 1px solid var(--border); }
+th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+th { background: var(--panel-soft); color: var(--muted); font-weight: 600; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+code { background: var(--panel-soft); padding: 1px 5px; border: 1px solid var(--border); }
+pre { background: var(--panel-soft); border: 1px solid var(--border); border-radius: 0; padding: 14px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+.btn {
+  display: inline-block;
+  background: var(--border-hi);
+  color: #ffffff;
+  border: 1px solid var(--border-hi);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 9px 16px;
+  border-radius: 0;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-top: 8px;
+  transition: all 0.15s;
+}
+.btn:hover { background: #ffffff; color: var(--border-hi); text-decoration: none; }
+.btn-secondary {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--border-hi); color: var(--border-hi); }
+footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1><a href="../index.html" style="color:var(--text)">← Evan Mercer Research Notes</a></h1>
+        <p>Deterministic CI / PR Gates &amp; Supply-Chain Governance</p>
+      </div>
+      <nav class="nav-links">
+        <a href="https://github.com/evan-mercer-dev/slopcodemonitor-action">GitHub Action (@v1) ↗</a>
+        <a href="https://slopcodemonitor.ai/">7,352-Repo Observatory ↗</a>
+      </nav>
+    </header>
+
+    <article class="card">
+      <span class="pill">CI / PR GATE</span><span class="pill">7,352 OSS BASELINES</span>
+      <h2>Gating GitHub Pull Requests for AST Review Friction and Phantom Python Imports (<code>slopcodemonitor-action@v1</code>)</h2>
+      <p style="font-size:0.87rem;color:var(--muted);background:var(--panel-soft);border-left:3px solid var(--border-hi);padding:10px 14px;margin:14px 0;"><strong>Project Authorship &amp; Maintainer Note:</strong> <a href="https://slopcodemonitor.ai/">SlopCodeMonitor</a> was conceived, authored, and created by <a href="https://marcoramilli.com/"><strong>Marco Ramilli</strong></a> (<a href="https://github.com/marcoramilli">@marcoramilli</a>). Open benchmark datasets, empirical cohort studies, and CI tooling are maintained by <strong>Evan Mercer</strong> (<a href="https://github.com/evan-mercer-dev">@evan-mercer-dev</a>).</p>
+      <p>When pull-request volume scales faster than senior review bandwidth, three structural hazards routinely bypass green unit-test suites: undeclared/hallucinated top-level imports (<em>slopsquatting</em>), silent broad exception swallowing (<code>except Exception: pass</code>), and deeply nested monolithic functions.</p>
+      <p><strong><a href="https://github.com/evan-mercer-dev/slopcodemonitor-action">evan-mercer-dev/slopcodemonitor-action@v1</a></strong> executes deterministic Python <code>ast</code> and manifest checks on standard <code>ubuntu-latest</code> runners in under 2 seconds with zero external dependencies or SaaS tokens, writing empirical cohort comparisons directly to <code>$GITHUB_STEP_SUMMARY</code>.</p>
+
+      <h3>Drop-In Workflow (<code>.github/workflows/slopcodemonitor.yml</code>)</h3>
+      <pre>name: Code Review &amp; Supply-Chain Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  review-risk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SlopCodeMonitor AST &amp; Dependency Gate
+        uses: evan-mercer-dev/slopcodemonitor-action@v1
+        with:
+          path: "."
+          fail-on-score: "35"   # Use "101" for non-blocking PR summaries</pre>
+
+      <h3>Empirical Language Baselines (7,352 Scanned Repositories)</h3>
+      <table>
+        <thead>
+          <tr><th>Language Ecosystem</th><th>Scanned OSS Repos</th><th>Mean Cohort Baseline (/100)</th><th>Canonical Reference</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Python</strong></td><td>1,310</td><td><strong>13.34</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-python.html">Python Benchmark ↗</a></td></tr>
+          <tr><td><strong>TypeScript</strong></td><td>1,240</td><td><strong>2.34</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-typescript.html">TypeScript Benchmark ↗</a></td></tr>
+          <tr><td><strong>JavaScript</strong></td><td>555</td><td><strong>3.48</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-javascript-b27ad06d12.html">JavaScript Benchmark ↗</a></td></tr>
+          <tr><td><strong>Rust</strong></td><td>492</td><td><strong>1.70</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-rust.html">Rust Benchmark ↗</a></td></tr>
+          <tr><td><strong>Go</strong></td><td>671</td><td><strong>1.40</strong></td><td><a href="https://slopcodemonitor.ai/benchmark-language-go-6cc8519b91.html">Go Benchmark ↗</a></td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        <a class="btn" href="https://github.com/evan-mercer-dev/slopcodemonitor-action">View GitHub Action Source (MIT) ↗</a>
+        <a class="btn btn-secondary" href="https://dev.to/evanmercerdev_63/gating-github-pull-requests-for-ast-review-friction-and-phantom-python-imports-4k8l">Read Full Walkthrough on Dev.to ↗</a>
+      </p>
+    </article>
+
+    <footer><strong>Project Authorship:</strong> <a href="https://slopcodemonitor.ai/">SlopCodeMonitor</a> was created &amp; authored by <a href="https://marcoramilli.com/"><strong>Marco Ramilli</strong></a> (<a href="https://github.com/marcoramilli">@marcoramilli</a>) · Maintained by <strong>Evan Mercer</strong> · <a href="https://huggingface.co/spaces/Evan-Mercer-Dev/slopcodemonitor-explorer">Interactive Space Explorer</a> · <a href="https://huggingface.co/datasets/Evan-Mercer-Dev/slopcodemonitor-oss-benchmark">CC-BY-4.0 Dataset</a></footer>
+  </div>
+</body>
+</html>
